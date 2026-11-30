@@ -10,7 +10,6 @@ const PORT = process.env.PORT || 5000;
 const allowedOrigins = [
   "http://localhost:3000",
   "https://culturebridge-one.vercel.app",
-
   ...(process.env.CLIENT_URLS || process.env.CLIENT_URL || "")
     .split(",")
     .map((url) => url.trim())
@@ -20,12 +19,8 @@ const allowedOrigins = [
 app.use(
   cors({
     origin: (origin, callback) => {
-      // Allow native mobile apps and tools without a browser origin.
-      if (!origin) {
-        return callback(null, true);
-      }
+      if (!origin) return callback(null, true);
 
-      // Allow local development on any localhost port.
       const isLocalDevelopment =
         /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin);
 
@@ -40,6 +35,7 @@ app.use(
   })
 );
 
+// Keep this BEFORE express.json() for Razorpay webhook signature verification.
 app.use(express.json());
 
 // API routes
@@ -49,8 +45,8 @@ app.use("/api/progress", require("./routes/progress"));
 app.use("/api/organisations", require("./routes/organisations"));
 app.use("/api/users", require("./routes/users"));
 app.use("/api/ai", require("./routes/ai"));
+app.use("/api/billing", require("./routes/billing"));
 
-// Backend health check
 app.get("/", (req, res) => {
   res.json({
     message: "CultureBridge Backend is running successfully!",
@@ -63,12 +59,13 @@ app.use((err, req, res, next) => {
 
   if (res.headersSent) return next(err);
 
-  res.status(err.message === "Origin not allowed by CORS" ? 403 : 500).json({
+  res.status(
+    err.message === "Origin not allowed by CORS" ? 403 : 500
+  ).json({
     message: err.message || "Internal server error",
   });
 });
 
-// Connect to MongoDB before starting the server
 async function startServer() {
   try {
     if (!process.env.MONGO_URI) {
@@ -80,7 +77,6 @@ async function startServer() {
     }
 
     await mongoose.connect(process.env.MONGO_URI);
-
     console.log("MongoDB connected successfully");
 
     app.listen(PORT, () => {

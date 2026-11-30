@@ -104,7 +104,17 @@ router.get("/:id", protect(), async (req, res) => {
       return res.status(404).json({ message: "Programme not found" });
     }
 
-    res.json(workshop);
+    const workshopData = workshop.toObject();
+
+const enrolledByMe = (workshop.enrolledUsers || []).some(
+  (user) => String(user?._id || user) === getUserId(req)
+);
+
+res.json({
+  ...workshopData,
+  registered: workshop.enrolledUsers?.length || 0,
+  enrolledByMe,
+});
   } catch (error) {
     console.error("Get workshop error:", error);
     res.status(500).json({ message: error.message || "Unable to load programme" });
