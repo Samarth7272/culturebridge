@@ -3,6 +3,7 @@ const mongoose = require("mongoose");
 
 const Workshop = require("../models/Workshop");
 const User = require("../models/User");
+const Subscription = require("../models/Subscription");
 const { protect } = require("../middleware/auth");
 
 const isId = (id) => mongoose.isValidObjectId(id);
@@ -10,6 +11,48 @@ const isId = (id) => mongoose.isValidObjectId(id);
 const getRole = (req) => String(req.user?.role || "").trim().toLowerCase();
 const getUserId = (req) => String(req.user?.id || req.user?._id || "");
 const isFacilitator = (req) => getRole(req) === "facilitator";
+const FREE_MODULE_COUNT = 2;
+
+async function hasActivePaidSubscription(userId) {
+  const subscription = await Subscription.findOne({
+    user: userId,
+    status: "active",
+    tier: { $in: ["plus", "pro"] },
+  })
+    .sort({ createdAt: -1 })
+    .select("_id");
+
+  return Boolean(subscription);
+}
+
+function applyModuleAccess(workshopData, hasPaidAccess) {
+  const modules = workshopData.modules || [];
+
+  workshopData.totalModules = modules.length;
+  workshopData.freeModuleCount = FREE_MODULE_COUNT;
+  workshopData.lockedModulesCount = hasPaidAccess
+    ? 0
+    : Math.max(0, modules.length - FREE_MODULE_COUNT);
+
+  workshopData.modules = modules.map((module, index) => {
+    if (hasPaidAccess || index < FREE_MODULE_COUNT) {
+      return { ...module, isLocked: false };
+    }
+
+    return {
+      ...module,
+      isLocked: true,
+      content: "",
+      lessons: (module.lessons || []).map((lesson) => ({
+        ...lesson,
+        content: "",
+        videoUrl: "",
+      })),
+    };
+  });
+
+  return workshopData;
+}
 
 async function findAccessible(id, req) {
   if (!isId(id)) {
@@ -54,23 +97,32 @@ router.get("/", protect(), async (req, res) => {
       .populate("attendance", "name email")
       .sort("-createdAt");
 
-    const result = workshops.map((workshop) => {
-      const data = workshop.toObject();
-      const enrolledUsers = data.enrolledUsers || [];
+    const hasPaidAccess =
+  role === "learner"
+    ? await hasActivePaidSubscription(getUserId(req))
+    : true;
 
-      return {
-        ...data,
-        registered: enrolledUsers.length,
-        enrolledByMe: enrolledUsers.some(
-          (user) => String(user?._id || user) === getUserId(req)
-        ),
-      };
-    });
+const result = workshops.map((workshop) => {
+  const data = workshop.toObject();
+  const enrolledUsers = data.enrolledUsers || [];
 
-    res.json(result);
+  return applyModuleAccess(
+    {
+      ...data,
+      registered: enrolledUsers.length,
+      enrolledByMe: enrolledUsers.some(
+        (user) => String(user?._id || user) === getUserId(req)
+      ),
+    },
+    hasPaidAccess
+  );
+});
+res.json(result);
   } catch (error) {
     console.error("Get workshops error:", error);
-    res.status(500).json({ message: error.message || "Unable to load programmes" });
+    res.status(500).json({
+      message: error.message || "Unable to load programmes",
+    });
   }
 });
 
@@ -104,7 +156,15 @@ router.get("/:id", protect(), async (req, res) => {
       return res.status(404).json({ message: "Programme not found" });
     }
 
-    const workshopData = workshop.toObject();
+    const hasPaidAccess =
+  role === "learner"
+    ? await hasActivePaidSubscription(getUserId(req))
+    : true;
+
+const workshopData = applyModuleAccess(
+  workshop.toObject(),
+  hasPaidAccess
+);
 
 const enrolledByMe = (workshop.enrolledUsers || []).some(
   (user) => String(user?._id || user) === getUserId(req)

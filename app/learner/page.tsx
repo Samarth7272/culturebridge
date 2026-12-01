@@ -156,6 +156,7 @@ type LearnerModule = {
   description?: string;
   content?: string;
   duration?: number;
+  isLocked?: boolean;
   lessons?: LearnerLesson[];
 };
 
@@ -600,57 +601,145 @@ export default function Learner() {
                   ) : (
                     <div className="mt-4 space-y-4">
                       {w.modules.map((module, mi) => (
-                        <section key={module._id || `${w.id}-my-module-${mi}`} className="rounded-xl border border-[var(--border)] p-4">
+                        <section
+                          key={module._id || `${w.id}-my-module-${mi}`}
+                          className={`rounded-xl border p-4 ${
+                            module.isLocked
+                              ? "border-amber-500/30 bg-amber-500/5"
+                              : "border-[var(--border)]"
+                          }`}
+                        >
                           <div className="flex flex-wrap items-center justify-between gap-2">
-                            <h5 className="font-bold text-[var(--text)]">Module {mi + 1}: {module.title}</h5>
-                            {module.duration ? <span className="text-xs text-[var(--muted)]">{module.duration} min</span> : null}
+                            <div className="flex flex-wrap items-center gap-2">
+                              <h5 className="font-bold text-[var(--text)]">
+                                Module {mi + 1}: {module.title}
+                              </h5>
+                              <span
+                                className={`rounded-full px-2.5 py-1 text-[11px] font-semibold ${
+                                  module.isLocked
+                                    ? "bg-amber-500/10 text-amber-600"
+                                    : mi < 2
+                                      ? "bg-emerald-500/10 text-emerald-500"
+                                      : "bg-blue-500/10 text-blue-500"
+                                }`}
+                              >
+                                {module.isLocked
+                                  ? "Premium"
+                                  : mi < 2
+                                    ? "Free"
+                                    : "Included with plan"}
+                              </span>
+                            </div>
+                            {module.duration ? (
+                              <span className="text-xs text-[var(--muted)]">
+                                {module.duration} min
+                              </span>
+                            ) : null}
                           </div>
-                          {module.description ? <p className="mt-2 text-sm leading-6 text-[var(--muted)]">{module.description}</p> : null}
-                          {module.content ? <p className="mt-3 whitespace-pre-wrap text-sm leading-6 text-[var(--text)]">{module.content}</p> : null}
-                          <div className="mt-4 space-y-3">
-                            {(module.lessons || []).length === 0 ? <p className="text-sm text-[var(--muted)]">No lessons have been added to this module yet.</p> : (module.lessons || []).map((lesson, li) => (
-                              <div key={lesson._id || `${w.id}-my-${mi}-${li}`} className="rounded-lg bg-[var(--surface-2)] p-4">
-                                <div className="flex flex-wrap items-center justify-between gap-2">
-                                  <h6 className="font-semibold text-[var(--text)]">Lesson {li + 1}: {lesson.title}</h6>
-                                  {lesson.duration ? <span className="text-xs text-[var(--muted)]">{lesson.duration} min</span> : null}
-                                </div>
-                                {lesson.content ? <p className="mt-2 whitespace-pre-wrap text-sm leading-6 text-[var(--muted)]">{lesson.content}</p> : null}
-                                <LessonVideo url={lesson.videoUrl} title={lesson.title} />
-                                <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
-                                  {isLessonCompleted(w.id, lesson._id) ? (
-                                    <span className="inline-flex items-center gap-2 text-xs font-semibold text-emerald-500">
-                                      <CheckCircle2 size={15} />
-                                      Completed and saved
-                                    </span>
-                                  ) : (
-                                    <span className="text-xs text-[var(--muted)]">
-                                      Mark this lesson complete after you finish it.
-                                    </span>
-                                  )}
+
+                          {module.description ? (
+                            <p className="mt-2 text-sm leading-6 text-[var(--muted)]">
+                              {module.description}
+                            </p>
+                          ) : null}
+
+                          {module.isLocked ? (
+                            <div className="mt-4 rounded-xl border border-amber-500/25 bg-[var(--surface-2)] p-4">
+                              <div className="flex items-start gap-3">
+                                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber-500/10 text-amber-600">
+                                  <LockKeyhole size={19} />
+                                </span>
+                                <div className="min-w-0 flex-1">
+                                  <h6 className="font-semibold text-[var(--text)]">
+                                    Unlock this module with Plus or Pro
+                                  </h6>
+                                  <p className="mt-1 text-sm leading-6 text-[var(--muted)]">
+                                    Modules 1 and 2 are free. Upgrade your CultureBridge plan to access this module, its lessons, and videos.
+                                  </p>
                                   <button
                                     type="button"
-                                    className="btn btn-ghost inline-flex items-center gap-2 rounded-lg px-3 py-2 text-xs font-semibold"
-                                    onClick={() => completeLesson(w.id, lesson._id)}
-                                    disabled={
-                                      !lesson._id ||
-                                      isLessonCompleted(w.id, lesson._id) ||
-                                      savingLesson === `${w.id}:${lesson._id}` ||
-                                      !!savingLesson
-                                    }
+                                    className="btn btn-pri mt-3 inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold"
+                                    onClick={() => router.push("/pricing")}
                                   >
-                                    {savingLesson === `${w.id}:${lesson._id}` ? (
-                                      <RefreshCw size={14} className="animate-spin" />
-                                    ) : (
-                                      <CheckCircle2 size={14} />
-                                    )}
-                                    {isLessonCompleted(w.id, lesson._id)
-                                      ? "Lesson completed"
-                                      : "Mark as completed"}
+                                    <Sparkles size={16} />
+                                    View upgrade plans
+                                    <ArrowRight size={16} />
                                   </button>
                                 </div>
                               </div>
-                            ))}
-                          </div>
+                            </div>
+                          ) : (
+                            <>
+                              {module.content ? (
+                                <p className="mt-3 whitespace-pre-wrap text-sm leading-6 text-[var(--text)]">
+                                  {module.content}
+                                </p>
+                              ) : null}
+                              <div className="mt-4 space-y-3">
+                                {(module.lessons || []).length === 0 ? (
+                                  <p className="text-sm text-[var(--muted)]">
+                                    No lessons have been added to this module yet.
+                                  </p>
+                                ) : (
+                                  (module.lessons || []).map((lesson, li) => (
+                                    <div
+                                      key={lesson._id || `${w.id}-my-${mi}-${li}`}
+                                      className="rounded-lg bg-[var(--surface-2)] p-4"
+                                    >
+                                      <div className="flex flex-wrap items-center justify-between gap-2">
+                                        <h6 className="font-semibold text-[var(--text)]">
+                                          Lesson {li + 1}: {lesson.title}
+                                        </h6>
+                                        {lesson.duration ? (
+                                          <span className="text-xs text-[var(--muted)]">
+                                            {lesson.duration} min
+                                          </span>
+                                        ) : null}
+                                      </div>
+                                      {lesson.content ? (
+                                        <p className="mt-2 whitespace-pre-wrap text-sm leading-6 text-[var(--muted)]">
+                                          {lesson.content}
+                                        </p>
+                                      ) : null}
+                                      <LessonVideo url={lesson.videoUrl} title={lesson.title} />
+                                      <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
+                                        {isLessonCompleted(w.id, lesson._id) ? (
+                                          <span className="inline-flex items-center gap-2 text-xs font-semibold text-emerald-500">
+                                            <CheckCircle2 size={15} />
+                                            Completed and saved
+                                          </span>
+                                        ) : (
+                                          <span className="text-xs text-[var(--muted)]">
+                                            Mark this lesson complete after you finish it.
+                                          </span>
+                                        )}
+                                        <button
+                                          type="button"
+                                          className="btn btn-ghost inline-flex items-center gap-2 rounded-lg px-3 py-2 text-xs font-semibold"
+                                          onClick={() => completeLesson(w.id, lesson._id)}
+                                          disabled={
+                                            !lesson._id ||
+                                            isLessonCompleted(w.id, lesson._id) ||
+                                            savingLesson === `${w.id}:${lesson._id}` ||
+                                            !!savingLesson
+                                          }
+                                        >
+                                          {savingLesson === `${w.id}:${lesson._id}` ? (
+                                            <RefreshCw size={14} className="animate-spin" />
+                                          ) : (
+                                            <CheckCircle2 size={14} />
+                                          )}
+                                          {isLessonCompleted(w.id, lesson._id)
+                                            ? "Lesson completed"
+                                            : "Mark as completed"}
+                                        </button>
+                                      </div>
+                                    </div>
+                                  ))
+                                )}
+                              </div>
+                            </>
+                          )}
                         </section>
                       ))}
                     </div>
@@ -1084,12 +1173,33 @@ export default function Learner() {
                               w.modules.map((module, moduleIndex) => (
                                 <div
                                   key={module._id || `${w.id}-module-${moduleIndex}`}
-                                  className="rounded-xl border border-[var(--border)] p-4"
+                                  className={`rounded-xl border p-4 ${
+                                    module.isLocked
+                                      ? "border-amber-500/30 bg-amber-500/5"
+                                      : "border-[var(--border)]"
+                                  }`}
                                 >
-                                  <div className="flex items-start justify-between gap-3">
-                                    <h5 className="font-bold text-[var(--text)]">
-                                      Module {moduleIndex + 1}: {module.title}
-                                    </h5>
+                                  <div className="flex flex-wrap items-start justify-between gap-3">
+                                    <div className="flex flex-wrap items-center gap-2">
+                                      <h5 className="font-bold text-[var(--text)]">
+                                        Module {moduleIndex + 1}: {module.title}
+                                      </h5>
+                                      <span
+                                        className={`rounded-full px-2.5 py-1 text-[11px] font-semibold ${
+                                          module.isLocked
+                                            ? "bg-amber-500/10 text-amber-600"
+                                            : moduleIndex < 2
+                                              ? "bg-emerald-500/10 text-emerald-500"
+                                              : "bg-blue-500/10 text-blue-500"
+                                        }`}
+                                      >
+                                        {module.isLocked
+                                          ? "Premium"
+                                          : moduleIndex < 2
+                                            ? "Free"
+                                            : "Included with plan"}
+                                      </span>
+                                    </div>
                                     {module.duration ? (
                                       <span className="shrink-0 text-xs text-[var(--muted)]">
                                         {module.duration} min
@@ -1103,47 +1213,76 @@ export default function Learner() {
                                     </p>
                                   ) : null}
 
-                                  {module.content ? (
-                                    <p className="mt-2 whitespace-pre-wrap text-sm leading-6 text-[var(--text)]">
-                                      {module.content}
-                                    </p>
-                                  ) : null}
-
-                                  <div className="mt-4 space-y-3">
-                                    {(module.lessons || []).length === 0 ? (
-                                      <p className="text-sm text-[var(--muted)]">
-                                        No lessons in this module yet.
-                                      </p>
-                                    ) : (
-                                      (module.lessons || []).map(
-                                        (lesson, lessonIndex) => (
-                                          <div
-                                            key={lesson._id || `${w.id}-module-${moduleIndex}-lesson-${lessonIndex}`}
-                                            className="rounded-lg bg-[var(--surface-2)] p-3"
+                                  {module.isLocked ? (
+                                    <div className="mt-4 rounded-xl border border-amber-500/25 bg-[var(--surface-2)] p-4">
+                                      <div className="flex items-start gap-3">
+                                        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber-500/10 text-amber-600">
+                                          <LockKeyhole size={19} />
+                                        </span>
+                                        <div className="min-w-0 flex-1">
+                                          <h6 className="font-semibold text-[var(--text)]">
+                                            Unlock this module with Plus or Pro
+                                          </h6>
+                                          <p className="mt-1 text-sm leading-6 text-[var(--muted)]">
+                                            Modules 1 and 2 are free. Upgrade your CultureBridge plan to access this module, its lessons, and videos.
+                                          </p>
+                                          <button
+                                            type="button"
+                                            className="btn btn-pri mt-3 inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold"
+                                            onClick={() => router.push("/pricing")}
                                           >
-                                            <div className="flex items-start justify-between gap-3">
-                                              <p className="font-semibold text-[var(--text)]">
-                                                Lesson {lessonIndex + 1}: {lesson.title}
-                                              </p>
-                                              {lesson.duration ? (
-                                                <span className="shrink-0 text-xs text-[var(--muted)]">
-                                                  {lesson.duration} min
-                                                </span>
-                                              ) : null}
-                                            </div>
+                                            <Sparkles size={16} />
+                                            View upgrade plans
+                                            <ArrowRight size={16} />
+                                          </button>
+                                        </div>
+                                      </div>
+                                    </div>
+                                  ) : (
+                                    <>
+                                      {module.content ? (
+                                        <p className="mt-2 whitespace-pre-wrap text-sm leading-6 text-[var(--text)]">
+                                          {module.content}
+                                        </p>
+                                      ) : null}
 
-                                            {lesson.content ? (
-                                              <p className="mt-2 whitespace-pre-wrap text-sm leading-6 text-[var(--muted)]">
-                                                {lesson.content}
-                                              </p>
-                                            ) : null}
+                                      <div className="mt-4 space-y-3">
+                                        {(module.lessons || []).length === 0 ? (
+                                          <p className="text-sm text-[var(--muted)]">
+                                            No lessons in this module yet.
+                                          </p>
+                                        ) : (
+                                          (module.lessons || []).map(
+                                            (lesson, lessonIndex) => (
+                                              <div
+                                                key={lesson._id || `${w.id}-module-${moduleIndex}-lesson-${lessonIndex}`}
+                                                className="rounded-lg bg-[var(--surface-2)] p-3"
+                                              >
+                                                <div className="flex items-start justify-between gap-3">
+                                                  <p className="font-semibold text-[var(--text)]">
+                                                    Lesson {lessonIndex + 1}: {lesson.title}
+                                                  </p>
+                                                  {lesson.duration ? (
+                                                    <span className="shrink-0 text-xs text-[var(--muted)]">
+                                                      {lesson.duration} min
+                                                    </span>
+                                                  ) : null}
+                                                </div>
 
-                                            <LessonVideo url={lesson.videoUrl} title={lesson.title} />
-                                          </div>
-                                        )
-                                      )
-                                    )}
-                                  </div>
+                                                {lesson.content ? (
+                                                  <p className="mt-2 whitespace-pre-wrap text-sm leading-6 text-[var(--muted)]">
+                                                    {lesson.content}
+                                                  </p>
+                                                ) : null}
+
+                                                <LessonVideo url={lesson.videoUrl} title={lesson.title} />
+                                              </div>
+                                            )
+                                          )
+                                        )}
+                                      </div>
+                                    </>
+                                  )}
                                 </div>
                               ))
                             )}

@@ -15,6 +15,7 @@ import { useTheme } from "@/components/ThemeProvider";
 
 const NAV_LINKS = [
   { href: "/", label: "Home" },
+  { href: "/pricing", label: "Pricing" },
   { href: "/admin", label: "Admin" },
   { href: "/facilitator", label: "Trainer" },
   { href: "/learner", label: "Employee" },
