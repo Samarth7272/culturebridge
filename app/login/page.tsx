@@ -13,6 +13,7 @@ import {
   Award,
 } from "lucide-react";
 import { post } from "@/lib/api";
+import GoogleAuthButton from "@/components/GoogleAuthButton";
 
 const field =
   "w-full rounded-xl border border-white/15 bg-white/10 py-3 pl-11 pr-11 text-white outline-none placeholder:text-white/40 transition focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/40";
@@ -26,7 +27,7 @@ export default function Login() {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
-  async function submit(e: React.FormEvent) {
+  async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setError("");
     setLoading(true);
@@ -60,7 +61,6 @@ export default function Login() {
 
       router.replace(destination);
       router.refresh();
-
     } catch (err: unknown) {
       setError(
         err instanceof Error
@@ -116,6 +116,15 @@ export default function Login() {
           </p>
         </div>
 
+        {/* Google Login */}
+        <GoogleAuthButton intent="signin" />
+
+        <div className="flex items-center gap-3 text-xs text-white/40">
+          <span className="h-px flex-1 bg-white/15" />
+          OR CONTINUE WITH EMAIL
+          <span className="h-px flex-1 bg-white/15" />
+        </div>
+
         <div className="relative">
           <Mail className="absolute left-3.5 top-3.5 text-white/50" size={18} />
           <input
@@ -142,6 +151,7 @@ export default function Login() {
             type="button"
             onClick={() => setShow(!show)}
             className="absolute right-3.5 top-3.5 text-white/50 hover:text-white"
+            aria-label={show ? "Hide password" : "Show password"}
           >
             {show ? <EyeOff size={18} /> : <Eye size={18} />}
           </button>
