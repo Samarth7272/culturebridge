@@ -2,6 +2,7 @@ import Link from "next/link";
 import {
   ArrowRight,
   ArrowUpRight,
+  Download,
   Award,
   BarChart3,
   BookOpen,
@@ -283,6 +284,15 @@ export default function Home() {
                 Sign in to your workspace
                 <ArrowUpRight size={17} />
               </Link>
+              <a
+                href="https://github.com/Samarth7272/culturebridge/releases/download/v1.0.0/CultureBridge.apk"
+                download="CultureBridge.apk"
+                className="inline-flex items-center justify-center gap-2 rounded-xl border border-emerald-500/30 bg-emerald-600 px-7 py-4 text-sm font-bold text-white shadow-lg transition hover:-translate-y-0.5 hover:bg-emerald-700"
+              >
+                <Download size={18} />
+                Download CultureBridge App
+              </a>
+              
             </div>
 
             <div className="mt-9 flex flex-wrap gap-x-6 gap-y-3 text-sm text-[var(--muted)]">
