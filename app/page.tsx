@@ -11,6 +11,7 @@ import {
   BookOpen,
   CalendarDays,
   CheckCircle2,
+  Download,
   Globe2,
   GraduationCap,
   Handshake,
@@ -168,6 +169,11 @@ const dockLinks = [
   { id: "impact", label: "Impact" },
   { id: "workspaces", label: "Workspaces" },
 ];
+
+// Opens the current Android build page on Expo. Visitors can download/install
+// the APK from the build page; this is intentionally not marked as a direct file download.
+const ANDROID_APP_BUILD_URL =
+  "https://expo.dev/accounts/samarth7272/projects/culturebridge-mobile/builds/05127cf0-568e-4251-9106-6a9f170983e6";
 
 /* ==================================================================
    SMALL HELPERS
@@ -941,6 +947,17 @@ export default function Home() {
                 Sign in
                 <ArrowUpRight size={18} />
               </Link>
+              <a
+                href={ANDROID_APP_BUILD_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="cb-btn-ghost inline-flex items-center justify-center gap-2"
+                aria-label="Open CultureBridge Android app download page on Expo"
+              >
+                <Download size={18} />
+                Download Android app
+                <ArrowUpRight size={16} />
+              </a>
             </div>
 
             <ul
@@ -1206,6 +1223,16 @@ export default function Home() {
                 <Link href="/login" className="cb-btn-ghost">
                   Sign in <ArrowUpRight size={18} />
                 </Link>
+                <a
+                  href={ANDROID_APP_BUILD_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="cb-btn-ghost inline-flex items-center justify-center gap-2"
+                  aria-label="Open CultureBridge Android app download page on Expo"
+                >
+                  <Download size={18} />
+                  Get the Android app <ArrowUpRight size={16} />
+                </a>
               </div>
             </div>
           </div>
@@ -1249,6 +1276,16 @@ export default function Home() {
                 <Link href="/register" className="hover-accent">
                   Create an account
                 </Link>
+              </li>
+              <li>
+                <a
+                  href={ANDROID_APP_BUILD_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover-accent inline-flex items-center gap-2"
+                >
+                  <Download size={15} /> Download Android app
+                </a>
               </li>
             </ul>
           </div>
