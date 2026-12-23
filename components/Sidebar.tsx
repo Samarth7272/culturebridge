@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
@@ -118,7 +118,7 @@ export default function Sidebar({ role, open, onClose }: SidebarProps) {
 
             <span>
               <span className="block text-lg font-bold text-[var(--text)]">
-                CultureBridge
+                Culvona
               </span>
               <span className="text-xs text-[var(--muted)]">
                 {roleLabels[role]}
@@ -194,7 +194,7 @@ export default function Sidebar({ role, open, onClose }: SidebarProps) {
 
           <div className="mt-3 rounded-xl border border-[var(--border)] bg-[var(--surface-2)] p-3">
             <p className="text-xs font-semibold text-[var(--text)]">
-              CultureBridge
+              Culvona
             </p>
             <p className="mt-1 text-xs leading-relaxed text-[var(--muted)]">
               Building bridges across cultures.

@@ -143,7 +143,7 @@ export default function PricingPage() {
       const checkout = new window.Razorpay({
         key: result.keyId,
         subscription_id: result.subscriptionId,
-        name: "CultureBridge",
+        name: "Culvona",
         description: result.planName,
         image: "/favicon.ico",
         prefill: {
@@ -213,7 +213,7 @@ export default function PricingPage() {
       <section className="mx-auto max-w-3xl text-center">
         <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-cyan-500/30 bg-cyan-500/10 px-4 py-2 text-sm font-semibold text-cyan-500">
           <Sparkles size={16} />
-          CultureBridge Membership
+          Culvona Membership
         </div>
 
         <h1 className="text-4xl font-extrabold tracking-tight text-[var(--text)] sm:text-5xl">
@@ -222,7 +222,7 @@ export default function PricingPage() {
 
         <p className="mt-5 text-base leading-7 text-[var(--muted)] sm:text-lg">
           Learn, grow and improve your global professional skills
-          with CultureBridge.
+          with Culvona.
         </p>
 
         <div className="mt-8 inline-flex rounded-xl border border-[var(--border)] bg-[var(--surface)] p-1">
@@ -373,7 +373,7 @@ export default function PricingPage() {
         </h2>
 
         <p className="mt-2 text-sm leading-6 text-[var(--muted)]">
-          Payments are processed through Razorpay. CultureBridge
+          Payments are processed through Razorpay. Culvona
           does not store your card details or UPI PIN.
         </p>
 

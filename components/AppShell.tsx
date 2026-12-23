@@ -37,7 +37,7 @@ export default function AppShell({
 
       <footer className="border-t border-[var(--border)] py-6 text-center text-sm text-[var(--muted)]">
         <span className="font-semibold text-[var(--text)]">
-          CultureBridge
+          Culvona
         </span>
         {" "}· Building bridges across cultures
       </footer>

@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useRef, useState } from "react";
 import {
@@ -112,7 +112,7 @@ export default function AiCoach() {
       {/* Floating AI Button */}
       <button
         onClick={() => setIsOpen(!isOpen)}
-        aria-label="Open CultureBridge AI Coach"
+        aria-label="Open Culvona AI Coach"
         className="fixed bottom-6 right-6 z-[100] flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-br from-cyan-500 to-violet-600 text-white shadow-2xl transition hover:scale-110"
       >
         {isOpen ? <X size={27} /> : <Bot size={29} />}
@@ -136,7 +136,7 @@ export default function AiCoach() {
               </div>
 
               <div>
-                <h3 className="font-bold">CultureBridge AI</h3>
+                <h3 className="font-bold">Culvona AI</h3>
                 <p className="text-xs text-white/80">
                   Your personal learning coach
                 </p>
@@ -209,7 +209,7 @@ export default function AiCoach() {
             {loading && (
               <div className="flex items-center gap-2 text-sm text-[var(--muted)]">
                 <Loader2 size={18} className="animate-spin text-cyan-500" />
-                CultureBridge AI is thinking...
+                Culvona AI is thinking...
               </div>
             )}
 

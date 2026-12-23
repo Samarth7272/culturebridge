@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
@@ -67,7 +67,7 @@ export default function Nav() {
         <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-cyan-400 to-violet-600 text-white shadow-lg">
           <Globe2 size={23} />
         </span>
-        CultureBridge
+        Culvona
       </Link>
 
       <div className="hidden items-center gap-1 lg:flex">

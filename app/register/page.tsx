@@ -102,7 +102,7 @@ export default function Register() {
           <h2 className="font-display text-3xl font-bold">
             Join{" "}
             <span className="animate-gradient bg-gradient-to-r from-pink-400 via-violet-400 to-cyan-300 bg-clip-text text-transparent">
-              CultureBridge
+              Culvona
             </span>
           </h2>
 

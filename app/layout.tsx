@@ -4,7 +4,8 @@ import { ThemeProvider } from "@/components/ThemeProvider";
 import AppShell from "@/components/AppShell";
 
 export const metadata: Metadata = {
-  title: "CultureBridge",
+  title: "Culvona",
+  applicationName: "Culvona",
   description: "Workshops for global etiquette, diversity and inclusion",
 };
 

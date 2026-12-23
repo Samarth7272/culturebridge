@@ -813,7 +813,7 @@ export default function Admin() {
     const link = document.createElement("a");
 
     link.href = url;
-    link.download = "culturebridge-workshops.csv";
+    link.download = "culvona-workshops.csv";
     link.click();
 
     URL.revokeObjectURL(url);
@@ -939,7 +939,7 @@ export default function Admin() {
               </div>
 
               <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">
-                Welcome to CultureBridge
+                Welcome to Culvona
               </h2>
 
               <p className="mt-2 max-w-xl text-sm leading-6 text-slate-300">
@@ -1304,7 +1304,7 @@ export default function Admin() {
                 <Building2 className="text-rose-600" size={20} />
                 <h3 className="text-lg font-bold text-[var(--text)]">Organisation management</h3>
               </div>
-              <p className="mt-1 text-sm text-[var(--muted)]">Add and manage the companies using CultureBridge.</p>
+              <p className="mt-1 text-sm text-[var(--muted)]">Add and manage the companies using Culvona.</p>
             </div>
             <div className="rounded-xl bg-[var(--surface)] px-4 py-2 text-sm text-[var(--muted)]">
               <strong className="text-[var(--text)]">{organisations.length}</strong> organisations
@@ -1596,7 +1596,7 @@ export default function Admin() {
             <span>
               Showing {filtered.length} of {workshops.length} workshops
             </span>
-            <span>CultureBridge Admin Workspace</span>
+            <span>Culvona Admin Workspace</span>
           </div>
         </section>
 
@@ -2027,7 +2027,7 @@ export default function Admin() {
 
         {/* Footer note */}
         <div className="flex flex-wrap items-center justify-between gap-2 pb-3 text-xs text-[var(--muted)]">
-          <span>CultureBridge · Admin workspace</span>
+          <span>Culvona · Admin workspace</span>
           <span className="flex items-center gap-1">
             <Clock3 size={13} />
             Manage your learning programs

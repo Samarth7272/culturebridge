@@ -654,7 +654,7 @@ export default function Learner() {
                                     Unlock this module with Plus or Pro
                                   </h6>
                                   <p className="mt-1 text-sm leading-6 text-[var(--muted)]">
-                                    Modules 1 and 2 are free. Upgrade your CultureBridge plan to access this module, its lessons, and videos.
+                                    Modules 1 and 2 are free. Upgrade your Culvona plan to access this module, its lessons, and videos.
                                   </p>
                                   <button
                                     type="button"
@@ -1224,7 +1224,7 @@ export default function Learner() {
                                             Unlock this module with Plus or Pro
                                           </h6>
                                           <p className="mt-1 text-sm leading-6 text-[var(--muted)]">
-                                            Modules 1 and 2 are free. Upgrade your CultureBridge plan to access this module, its lessons, and videos.
+                                            Modules 1 and 2 are free. Upgrade your Culvona plan to access this module, its lessons, and videos.
                                           </p>
                                           <button
                                             type="button"
@@ -1766,7 +1766,7 @@ export default function Learner() {
                 </div>
 
                 <p className="mt-5 text-xs font-bold uppercase tracking-[0.25em] text-[var(--primary)]">
-                  CultureBridge Learning Academy
+                  Culvona Learning Academy
                 </p>
 
                 <h2 className="mt-3 text-2xl font-bold text-[var(--text)] sm:text-4xl">

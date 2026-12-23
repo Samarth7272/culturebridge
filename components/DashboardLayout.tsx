@@ -36,7 +36,7 @@ export default function DashboardLayout({
         </main>
 
         <footer className="border-t border-[var(--border)] px-6 py-5 text-center text-xs text-[var(--muted)]">
-          CultureBridge · Building bridges across cultures
+          Culvona · Building bridges across cultures
         </footer>
       </div>
     </div>

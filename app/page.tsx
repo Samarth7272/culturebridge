@@ -33,13 +33,13 @@ const greetings = [
   { w: "Namaste", l: "Hindi" },
   { w: "Bonjour", l: "French" },
   { w: "Hola", l: "Spanish" },
-  { w: "こんにちは", l: "Japanese" },
-  { w: "مرحبا", l: "Arabic" },
-  { w: "Olá", l: "Portuguese" },
+  { w: "ã“ã‚“ã«ã¡ã¯", l: "Japanese" },
+  { w: "Ù…Ø±Ø­Ø¨Ø§", l: "Arabic" },
+  { w: "OlÃ¡", l: "Portuguese" },
   { w: "Hallo", l: "German" },
   { w: "Jambo", l: "Swahili" },
-  { w: "你好", l: "Chinese" },
-  { w: "안녕하세요", l: "Korean" },
+  { w: "ä½ å¥½", l: "Chinese" },
+  { w: "ì•ˆë…•í•˜ì„¸ìš”", l: "Korean" },
   { w: "Ciao", l: "Italian" },
 ];
 
@@ -202,7 +202,7 @@ const spot = (e: MouseEvent<HTMLElement>) => {
   el.style.setProperty("--my", `${e.clientY - r.top}px`);
 };
 
-/** Original CultureBridge mark: an arch (the bridge) joining two nodes. */
+/** Original Culvona mark: an arch (the bridge) joining two nodes. */
 function BridgeMark({ size = 36 }: { size?: number }) {
   return (
     <svg
@@ -973,7 +973,7 @@ export default function Home() {
               className="cb-rise mt-7 max-w-xl text-base leading-8 text-[var(--muted)] sm:text-lg"
               style={delay(260)}
             >
-              CultureBridge is a corporate learning platform for cross-cultural
+              Culvona is a corporate learning platform for cross-cultural
               communication, diversity and inclusion, and global workplace
               etiquette, with workshops, interactive scenarios and progress
               tracking in one place.
@@ -993,7 +993,7 @@ export default function Home() {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="cb-btn-ghost inline-flex items-center justify-center gap-2"
-                aria-label="Open CultureBridge Android app download page on Expo"
+                aria-label="Open Culvona Android app download page on Expo"
               >
                 <Download size={18} />
                 Download Android app
@@ -1213,7 +1213,7 @@ export default function Home() {
             The right space for every role.
           </h2>
           <p className="mt-5 leading-8 text-[var(--muted)]">
-            Sign in and CultureBridge takes you to the workspace that matches your role.
+            Sign in and Culvona takes you to the workspace that matches your role.
           </p>
         </div>
 
@@ -1260,7 +1260,7 @@ export default function Home() {
               </h2>
               <p className="mx-auto mt-6 max-w-xl leading-8 text-[var(--muted)]">
                 Whether you are learning for yourself or organising learning for
-                a team, CultureBridge gives you a clear place to begin.
+                a team, Culvona gives you a clear place to begin.
               </p>
               <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
                 <Link href="/register" className="cb-btn">
@@ -1274,7 +1274,7 @@ export default function Home() {
                   target="_blank"
                   rel="noopener noreferrer"
                   className="cb-btn-ghost inline-flex items-center justify-center gap-2"
-                  aria-label="Open CultureBridge Android app download page on Expo"
+                  aria-label="Open Culvona Android app download page on Expo"
                 >
                   <Download size={18} />
                   Get the Android app <ArrowUpRight size={16} />
@@ -1291,7 +1291,7 @@ export default function Home() {
           <div>
             <div className="flex items-center gap-3">
               <BridgeMark size={34} />
-              <span className="text-xl font-extrabold tracking-tight text-[var(--text)]">CultureBridge</span>
+              <span className="text-xl font-extrabold tracking-tight text-[var(--text)]">Culvona</span>
             </div>
             <p className="mt-4 max-w-sm text-sm leading-7 text-[var(--muted)]">
               Corporate learning for cross-cultural communication, inclusion and
@@ -1337,7 +1337,7 @@ export default function Home() {
           </div>
         </div>
         <p className="mt-12 text-xs text-[var(--muted)]">
-          © {new Date().getFullYear()} CultureBridge. All rights reserved.
+          © {new Date().getFullYear()} Culvona. All rights reserved.
         </p>
       </footer>
 
