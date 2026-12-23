@@ -59,6 +59,7 @@ app.use("/api/progress", require("./routes/progress"));
 app.use("/api/organisations", require("./routes/organisations"));
 app.use("/api/users", require("./routes/users"));
 app.use("/api/ai", require("./routes/ai"));
+app.use("/api/simulator", require("./routes/simulator"));
 app.use("/api/billing", require("./routes/billing"));
 
 // Basic health check
