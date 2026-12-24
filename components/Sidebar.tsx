@@ -17,6 +17,7 @@ import {
   Building2,
   X,
   Home,
+  MessageCircle,
 } from "lucide-react";
 
 type Role = "admin" | "facilitator" | "learner";
@@ -52,6 +53,7 @@ const menus = {
     { label: "Workshops", href: "/learner#workshops", icon: CalendarDays },
     { label: "Assessments", href: "/learner#pre-quiz", icon: BookOpen },
     { label: "Achievements", href: "/learner#achievements", icon: Award },
+    { label: "Communication Simulator", href: "/learner/communication-simulator", icon: MessageCircle },
   ],
 };
 

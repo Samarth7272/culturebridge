@@ -59,6 +59,11 @@ export async function post(path: string, body: object) {
   });
 }
 
+// General GET request
+export async function getApi(path: string) {
+  return apiRequest(path);
+}
+
 // =====================================
 // WORKSHOP APIs
 // =====================================
