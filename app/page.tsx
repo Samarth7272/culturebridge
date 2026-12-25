@@ -185,7 +185,7 @@ const dockLinks = [
 // Opens the current Android build page on Expo. Visitors can download/install
 // the APK from the build page; this is intentionally not marked as a direct file download.
 const ANDROID_APP_BUILD_URL =
-  "https://expo.dev/accounts/samarth7272/projects/culturebridge-mobile/builds/05127cf0-568e-4251-9106-6a9f170983e6";
+  "https://expo.dev/accounts/culvonas-team/projects/culvona-xqojp3/builds/81276fbd-f01a-434d-b4da-901388756952"
 
 /* ==================================================================
    SMALL HELPERS
